@@ -1,0 +1,90 @@
+body {
+  font-family: sans-serif;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background-color: #f0f0f0;
+  margin: 20px;
+}
+
+.top-bar {
+  display: flex;
+  width: 100%;
+}
+
+.top-bar .container {
+  flex: 1;
+  text-align: center;
+  margin: 16px 0;
+  border-radius: 8px;
+}
+
+.top-bar .container.active {
+  border: 1px solid blue;
+}
+
+.merger {
+  display: none;
+}
+
+.merger.active {
+  display: block;
+}
+
+.merger h1 {
+  color: #333;
+}
+
+.merger .controls {
+  display: flex;
+  gap: 20px;
+  margin-bottom: 10px;
+}
+
+.merger .control-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.merger .instructions {
+  font-size: 0.9em;
+  color: #555;
+  margin-bottom: 15px;
+}
+
+.merger canvas {
+  border: 1px solid #ccc;
+  background-color: #fff;
+  cursor: default; /* Default cursor */
+}
+
+.merger canvas .rotate {
+  cursor: url(rotate.svg), crosshair;
+}
+
+.merger canvas .resize {
+  cursor: se-resize;
+}
+
+.merger canvas .grab {
+  cursor: grab;
+}
+
+.merger cavvas .default {
+  cursor: default;
+}
+
+.merger button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  font-size: 16px;
+  cursor: pointer;
+  background-color: #4caf50;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+
+.merger button:hover {
+  background-color: #45a049;
+}

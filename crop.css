@@ -1,0 +1,133 @@
+.cropper {
+  display: none;
+}
+
+.cropper.active {
+  display: block;
+}
+
+.cropper .container {
+  max-width: 1200px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 10px;
+  padding: 20px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.cropper .canvas-container {
+  position: relative;
+  display: inline-block;
+  border: 2px solid #ddd;
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.cropper canvas {
+  display: block;
+  cursor: crosshair;
+}
+
+.cropper .controls {
+  margin-top: 20px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.cropper .margin-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #dee2e6;
+}
+
+.cropper .margin-control label {
+  font-size: 14px;
+  font-weight: 500;
+  color: #495057;
+}
+
+.cropper .margin-control input {
+  width: 60px;
+  padding: 4px 8px;
+  border: 1px solid #ced4da;
+  border-radius: 3px;
+  text-align: center;
+}
+
+.cropper .smooth-control {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: #f8f9fa;
+  padding: 8px 12px;
+  border-radius: 5px;
+  border: 1px solid #dee2e6;
+}
+
+.cropper button {
+  padding: 10px 20px;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 14px;
+  transition: all 0.3s;
+}
+
+.cropper .primary-btn {
+  background: #007bff;
+  color: white;
+}
+
+.cropper .primary-btn:hover {
+  background: #0056b3;
+}
+
+.cropper .danger-btn {
+  background: #dc3545;
+  color: white;
+}
+
+.cropper .danger-btn:hover {
+  background: #c82333;
+}
+
+.cropper .success-btn {
+  background: #28a745;
+  color: white;
+}
+
+.cropper .success-btn:hover {
+  background: #218838;
+}
+
+.cropper input[type="file"] {
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.cropper .info {
+  margin-top: 15px;
+  padding: 10px;
+  background: #e7f3ff;
+  border-left: 4px solid #007bff;
+  border-radius: 4px;
+}
+
+.cropper .result-area {
+  margin-top: 20px;
+  text-align: center;
+}
+
+.cropper #resultCanvas {
+  border: 2px solid #28a745;
+  border-radius: 8px;
+  margin-top: 10px;
+  background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 20 20"><rect width="10" height="10" fill="%23f0f0f0"/><rect x="10" y="10" width="10" height="10" fill="%23f0f0f0"/></svg>');
+}

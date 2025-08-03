@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Image Merger</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="crop.css">
+</head>
+
+<body>
+  <div class="top-bar">
+    <div class="container active" id="cropper-btn">图片剪裁</div>
+    <div class="container" id="merger-btn">图片融合</div>
+  </div>
+  <div class="cropper active" id="cropper-container">
+    <div class="container">
+      <h1>Canvas图片路径剪裁工具</h1>
+
+      <div class="controls">
+        <input type="file" id="imageInput" accept="image/*">
+        <div class="margin-control">
+          <label for="marginInput">白色边距:</label>
+          <input type="number" id="marginInput" value="10" min="0" max="100">
+          <span>px</span>
+        </div>
+        <div class="smooth-control">
+          <label for="smoothInput">平滑度:</label>
+          <input type="range" id="smoothInput" min="0" max="1" step="0.1" value="0.3">
+          <span id="smoothValue">0.3</span>
+        </div>
+        <button class="primary-btn" id="addPointBtn" onclick="toggleAddMode()">添加点模式</button>
+        <button class="success-btn" id="closePathBtn" onclick="closePath()" disabled>闭合路径</button>
+        <button class="danger-btn" onclick="clearPoints()">清除所有点</button>
+        <button class="success-btn" onclick="cropImage()">剪裁图片</button>
+        <button class="primary-btn" onclick="downloadResult()">保存结果</button>
+      </div>
+
+      <div class="info">
+        <strong>使用说明：</strong><br>
+        1. 选择图片文件加载到画布<br>
+        2. 设置白色边距宽度（默认10px）和路径平滑度<br>
+        3. 点击"添加点模式"开始添加控制点<br>
+        4. 在画布上依次点击添加路径点（红色圆点）<br>
+        5. 在添加过程中可以随时拖动已有的点调整位置<br>
+        6. 点击第一个点（绿色）闭合路径<br>
+        7. 路径闭合后仍可继续拖动任意点调整位置<br>
+        8. 点击"剪裁图片"生成完全按照路径形状的结果（带平滑边缘）<br>
+        9. 可以下载剪裁后的图片
+      </div>
+
+      <div class="canvas-container">
+        <canvas id="mainCanvas" width="800" height="600"></canvas>
+      </div>
+
+      <div class="result-area">
+        <h3>剪裁结果：</h3>
+        <canvas id="resultCanvas" style="display: none;"></canvas>
+      </div>
+    </div>
+  </div>
+  <div class="merger" id="merger-container">
+    <h1>图片合成</h1>
+    <div class="controls">
+      <div class="control-group">
+        <label for="bg-upload">背景图片:</label>
+        <input type="file" id="bg-upload" accept="image/*">
+      </div>
+      <div class="control-group">
+        <label for="top-upload">覆盖图片:</label>
+        <input type="file" id="top-upload" accept="image/*">
+      </div>
+    </div>
+
+    <p class="instructions">
+      先选择上面的图片，然后拖动图片 <b>拖动右下方</b> 调整大小。
+    </p>
+    <img id="rotate-left" src="rotate-left.png" style="display: none;">
+    <img id="rotate-down" src="rotate-down.png" style="display: none;">
+    <canvas id="canvas" width="800" height="600"></canvas>
+
+    <button id="export-btn">导出合成的图片</button>
+  </div>
+  <script src="app.js"></script>
+  <script src="crop.js"></script>
+</body>
+
+<script>
+const cropperBtn = document.getElementById("cropper-btn");
+const mergerBtn = document.getElementById("merger-btn");
+const cropper = document.getElementById('cropper-container');
+const merger = document.getElementById("merger-container");
+cropperBtn.onclick = () => {
+  cropperBtn.classList.toggle("active", true);
+  cropper.classList.toggle("active", true);
+  mergerBtn.classList.toggle("active", false);
+  merger.classList.toggle("active", false);
+}
+mergerBtn.onclick = () => {
+  cropperBtn.classList.toggle("active", false);
+  cropper.classList.toggle("active", false);
+  mergerBtn.classList.toggle("active", true);
+  merger.classList.toggle("active", true);
+}
+</script>
+
+</html>
